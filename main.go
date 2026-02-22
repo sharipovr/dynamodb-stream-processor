@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"strconv"
 
 	"github.com/aws/aws-lambda-go/events"
 	"github.com/aws/aws-lambda-go/lambda"
@@ -163,7 +164,11 @@ func convertAttributeValue(attr events.DynamoDBAttributeValue) interface{} {
 	case events.DataTypeString:
 		return attr.String()
 	case events.DataTypeNumber:
-		return attr.Number()
+		num := attr.Number()
+		if parsed, err := strconv.ParseFloat(num, 64); err == nil {
+			return parsed
+		}
+		return num
 	case events.DataTypeBoolean:
 		return attr.Boolean()
 	case events.DataTypeNull:
