@@ -35,3 +35,6 @@ go.work
 
 # AWS SAM
 .aws-sam/
+
+# Local build output
+/dynamodb-stream-processor

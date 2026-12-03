@@ -1,5 +1,7 @@
 # DynamoDB Streams Event Processor
 
+[![CI](https://github.com/sharipovr/dynamodb-stream-processor/actions/workflows/ci.yml/badge.svg)](https://github.com/sharipovr/dynamodb-stream-processor/actions/workflows/ci.yml)
+
 A serverless Lambda function that processes DynamoDB Stream events in real-time and publishes changes to SNS for fan-out to multiple subscribers. Demonstrates event-driven architecture patterns.
 
 ## Architecture
